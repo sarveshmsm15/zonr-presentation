@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Manrope', sans-serif;
+    background-color: #F3F3E9;
+    color: #0E1A14;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Custom editorial utilities inspired by Don't Board Me */
+.editorial-heading {
+  font-family: 'Bayon', 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.section-numeral {
+  font-family: 'Bayon', 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+}
+
+/* Signature dual-dot pill button (Don't Board Me style) */
+.zonr-pill-btn {
+  transition: transform 0.2s ease-out, background-color 0.25s ease, color 0.25s ease;
+}
+.zonr-pill-btn:hover {
+  transform: scale(0.97);
+}
+.zonr-pill-btn .dot-left {
+  width: 0;
+  margin-right: 0;
+  opacity: 0;
+  transition: all 0.22s cubic-bezier(0.24, 1, 0.36, 1);
+}
+.zonr-pill-btn .dot-right {
+  width: 0.5rem;
+  margin-left: 0.5rem;
+  opacity: 1;
+  transition: all 0.22s cubic-bezier(0.24, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .zonr-pill-btn:hover .dot-left {
+    width: 0.5rem;
+    margin-right: 0.5rem;
+    opacity: 1;
+  }
+  .zonr-pill-btn:hover .dot-right {
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+}
+
+/* Subtle grid texture for dark sections */
+.bg-grid-dark {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-light {
+  background-image: linear-gradient(to right, rgba(10, 41, 27, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 41, 27, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Marquee animation for subtle background movement */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+/* Animated dashed line for ecosystem diagram */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 7 7;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-dash-flow {
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F3E9;
+}
+::-webkit-scrollbar-thumb {
+  background: #0A291B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00C978;
+}
